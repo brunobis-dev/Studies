@@ -1,17 +1,38 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-br">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="style.css">
     <title>Galeria</title>
+    <link rel="preconnect" href="https://i.pinimg.com">
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <div class="gallery">
-        <img src="https://i.pinimg.com/originals/48/2c/a0/482ca020d4d33f54758d50ccc56b36f5.png" alt="">
-        <img src="https://i.pinimg.com/736x/4f/08/d9/4f08d99ebbf9daac6e1ae276204abc36.jpg" alt="">
-        <img src="https://i.pinimg.com/474x/26/2a/4c/262a4cb4a4bc6470690d75e272206d7b.jpg" alt="">
-        <img src="https://i.pinimg.com/736x/97/eb/b8/97ebb843342f623e4d7f231ca36aeaeb.jpg" alt="">
-    </div>
+    <!-- Para acrescentar uma imagem, copie um <button> e troque o src e o alt -->
+    <main class="gallery" aria-label="Galeria">
+        <button type="button" class="panel">
+            <img src="https://i.pinimg.com/736x/48/2c/a0/482ca020d4d33f54758d50ccc56b36f5.jpg" alt="Flores, mariposa, mão e lua sobre fundo verde-escuro">
+        </button>
+        <button type="button" class="panel">
+            <img src="https://i.pinimg.com/736x/4f/08/d9/4f08d99ebbf9daac6e1ae276204abc36.jpg" alt="Sol, lua e órbitas douradas sobre fundo preto">
+        </button>
+        <button type="button" class="panel">
+            <img src="https://i.pinimg.com/474x/26/2a/4c/262a4cb4a4bc6470690d75e272206d7b.jpg" alt="Astronauta, foguete, planetas e estrelas em branco sobre fundo cinza">
+        </button>
+        <button type="button" class="panel">
+            <img src="https://i.pinimg.com/736x/97/eb/b8/97ebb843342f623e4d7f231ca36aeaeb.jpg" alt="Luas, planetas, olhos e sol em bege sobre fundo cinza-escuro">
+        </button>
+    </main>
+
+    <dialog class="viewer" aria-label="Imagem ampliada">
+        <img class="viewer-image" src="data:," alt="">
+        <div class="viewer-controls">
+            <button type="button" class="previous">Anterior</button>
+            <button type="button" class="close">Fechar</button>
+            <button type="button" class="next">Próxima</button>
+        </div>
+    </dialog>
+
+    <script src="script.js"></script>
 </body>
 </html>

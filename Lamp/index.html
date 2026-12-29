@@ -1,16 +1,17 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-br">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="dark">
+    <title>Lâmpada</title>
     <link rel="stylesheet" href="style.css">
-    <title>Lamp</title>
 </head>
 <body>
-    <input type="checkbox" class="switch">
-
-    <div class="lamp">
-        <div class="light"></div>
-    </div>
+    <main class="lamp">
+        <!-- O checkbox invisível fica em cima do bulbo e guarda o estado ligado/desligado -->
+        <input type="checkbox" role="switch" class="switch" id="switch">
+        <div class="bulb"></div>
+    </main>
 </body>
 </html>

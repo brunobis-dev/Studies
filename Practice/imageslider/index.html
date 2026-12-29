@@ -1,25 +1,31 @@
 <!DOCTYPE html>
-<html lang="en">
-
+<html lang="pt-br">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Slider de imagens</title>
     <link rel="stylesheet" href="style.css">
-    <title>Image Slider</title>
 </head>
-
 <body>
-    <div class="slider-container">
-        <div class="image-container">
-            <img src="https://picsum,photos/id/237/500/300">
-            <img src="https://picsum,photos/id/1/500/300">
-            <img src="https://picsum,photos/id/10/500/300">
-            <img src="https://picsum,photos/id/20/500/300">
-            <img src="https://picsum,photos/id/200/500/300">
+    <section class="slider" aria-roledescription="carrossel" aria-label="Fotos">
+        <div class="slider-container">
+            <!-- Para acrescentar uma foto, basta incluir outro <img>: o script conta sozinho -->
+            <div class="image-container">
+                <img src="https://picsum.photos/id/237/1000/600" alt="Filhote de labrador preto sobre um piso de madeira">
+                <img src="https://picsum.photos/id/1/1000/600" alt="Pessoa digitando em um notebook sobre uma mesa de madeira">
+                <img src="https://picsum.photos/id/10/1000/600" alt="Floresta diante de um lago azul com montanhas ao fundo">
+                <img src="https://picsum.photos/id/20/1000/600" alt="Mesa com notebook, livros, lápis e uma revista aberta">
+                <img src="https://picsum.photos/id/200/1000/600" alt="Vaca de pelo longo e ruivo perto da água">
+            </div>
+            <button type="button" class="btn prev" aria-label="Foto anterior">&#10094;</button>
+            <button type="button" class="btn next" aria-label="Próxima foto">&#10095;</button>
         </div>
-        <i class="fa-solid fa-angles-left btn prev"></i>
-        <i class="fa-solid fa-angles-right btn next"></i>
-    </div>
+
+        <div class="controls">
+            <div class="dots"></div>
+            <button type="button" class="play">Pausar</button>
+        </div>
+    </section>
+    <script src="script.js"></script>
 </body>
-<script src="script.js"></script>
 </html>

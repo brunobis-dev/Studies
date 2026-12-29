@@ -2,20 +2,29 @@
 <html lang="pt-br">
 <head>
     <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="css/style.css">
     <title>Teste</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&display=swap">
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <nav id="menu-h">
-        <ul>
-            <li><a href="#">Nome</a></li>
-            <li><a href="#">Sobre</a></li>
-            <li><a href="#">Quem Somos</a></li>
-            <li><a href="#">Contato</a></li>
-            <li><a href="#">Entrar</a></li>
-        </ul>
-    </nav>
+    <header class="hotbar">
+        <nav class="menu" aria-label="Menu principal">
+            <a class="menu-brand" href="#">Nome</a>
+
+            <!-- Só aparece em telas pequenas -->
+            <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="menu-links">Menu</button>
+
+            <ul class="menu-links" id="menu-links">
+                <li><a href="#">Sobre</a></li>
+                <li><a href="#">Quem Somos</a></li>
+                <li><a href="#">Contato</a></li>
+                <li class="menu-login"><a href="#">Entrar</a></li>
+            </ul>
+        </nav>
+    </header>
+    <script src="script.js"></script>
 </body>
 </html>

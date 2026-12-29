@@ -1,15 +1,57 @@
-.navelement{
-    display: block;
-    background-color: gray;
-    color: white;
-    width: 100px;
-    padding: 10px;
-    text-align: center;
-    transition-duration: 0.7s;
+:root{
+    --item-bg: #5f5f5f;
+    --item-text: white;
+    --active-bg: lightsteelblue;
+    --active-text: #0000c8;
+    --slide: 20px;      /* quanto o item desliza */
 }
 
-.navelement:hover{
-    background-color: lightsteelblue;
-    color: blue;
-    transform: translateX(20px);
+body{
+    margin: 0;
+    padding: 24px 0;
+    font-family: Verdana, sans-serif;
+}
+
+.navlist{
+    width: 160px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.navelement{
+    margin-bottom: 4px;
+}
+
+.navelement a{
+    display: block;
+    padding: 14px 16px;
+    border-radius: 0 8px 8px 0;
+    background-color: var(--item-bg);
+    /* Sombra sólida que cobre o espaço deixado à esquerda quando o item desliza */
+    box-shadow: calc(var(--slide) * -1) 0 0 var(--item-bg);
+    color: var(--item-text);
+    text-decoration: none;
+    transition: background-color 0.3s, box-shadow 0.3s, color 0.3s, transform 0.3s;
+}
+
+/* O :hover fica no <li>, que não se move. Se ficasse no link, ele fugiria
+   do mouse na borda esquerda e o efeito ficaria piscando */
+.navelement:hover a,
+.navelement a:focus-visible{
+    background-color: var(--active-bg);
+    box-shadow: calc(var(--slide) * -1) 0 0 var(--active-bg);
+    color: var(--active-text);
+    transform: translateX(var(--slide));
+}
+
+.navelement a:focus-visible{
+    outline: 3px solid var(--active-text);
+    outline-offset: -3px;
+}
+
+@media (prefers-reduced-motion: reduce){
+    .navelement a{
+        transition: none;
+    }
 }

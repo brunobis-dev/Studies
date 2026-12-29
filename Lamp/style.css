@@ -1,85 +1,172 @@
-body{
-    background-color: #414040;
+:root{
+    --room-off: #2b2a2a;
+    --room-on: #4a4036;
+    --metal: #0f0f0f;
+    --glow: #ffd98a;
+    --cord: 10rem;      /* altura do fio até o bulbo */
+    --bulb: 4rem;
+    --speed: 0.6s;
 }
 
+*,
+*::before,
+*::after{
+    box-sizing: border-box;
+}
+
+body{
+    position: relative;
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--room-off);
+    font-family: Georgia, serif;
+    transition: background-color var(--speed);
+}
+
+/* O ambiente também clareia quando a lâmpada acende */
+body:has(.switch:checked){
+    background-color: var(--room-on);
+}
+
+/* Fio, base e soquete são três retângulos desenhados com gradientes */
 .lamp{
     position: relative;
     margin: 0 auto;
-    width: 1rem;
-    height: 10rem;
+    width: var(--bulb);
+    height: calc(var(--cord) + var(--bulb));
     background-repeat: no-repeat;
-    background-image: 
-        linear-gradient(#000000b3, #000000b3),
-        linear-gradient(#000000b3, #000000b3),
-        linear-gradient(#000000b3, #000000b3);
-    background-size: 
+    background-image:
+        linear-gradient(var(--metal), var(--metal)),
+        linear-gradient(var(--metal), var(--metal)),
+        linear-gradient(90deg, #0a0a0a, #3a3a3a 40%, #0a0a0a);
+    background-size:
         0.2rem 8rem,
         0.4rem 0.8rem,
         0.8rem 2rem;
-    background-position: 
-        50% 0,   
-        50% 8rem,   
-        50% 8.8rem;   
+    background-position:
+        50% 0,
+        50% 8rem,
+        50% 8.2rem;
 }
 
-.lamp::before, .lamp::after{
+/* Luz espalhada pela parede. Fica pronta e só muda a opacidade, que é mais leve de animar */
+body::before{
     content: "";
     position: absolute;
+    inset: 0;
+    background: radial-gradient(
+        circle 30rem at 50% calc(var(--cord) + var(--bulb) / 2),
+        #ffd98a80, #ffc56b2e 40%, transparent
+    );
+    opacity: 0;
+    transition: opacity var(--speed);
 }
 
-.lamp::before{
-    bottom: -4rem;
-    left: -1.5rem;
-    width: 4rem;
-    height: 4rem;
-    border-radius: 50%;
-    background: #ffffff08;  
-    box-shadow: inset 0px 0px 10px #ffffff12;
-    transition: all 0.75s;
-}
-
-.light, .light::before{
+.switch,
+.bulb{
     position: absolute;
-}
-
-.light{
-    width: 0.2rem;
-    height: 1.2rem;
-    background: #ffffff0d;
-    top: 10rem;
-    left: 0.4rem;
-}
-
-.light::before{
-    content: "";
-    width: 1rem;
-    height: 1rem;
+    top: var(--cord);
+    left: 0;
+    width: var(--bulb);
+    height: var(--bulb);
     border-radius: 50%;
-    border: 0.2rem solid #ffffff0d;
-    top: 1.2rem;
-    left: -0.6rem;
-    box-shadow: 0px 0px 50px #ffffff00; 
 }
 
 .switch{
-    position: relative;
-    margin: 0 auto;
-    width: 4rem;
-    height: 4rem;
-    border-radius: 50%;
     appearance: none;
-    display: block;
+    margin: 0;
     cursor: pointer;
-    top: 14rem;
     z-index: 2;
-    outline: none;
 }
 
-input:checked~.lamp::before{
-    background: #ffffff;
-    box-shadow: 
-        0px 0px 10px #ffffffcc,
-        0px 5px 50px #ffffffcc,
-        0px 8px 80px #ffffff99,
-        0px 8px 120px #ffffff99;
+.switch:focus-visible{
+    outline: 2px solid white;
+    outline-offset: 6px;
+}
+
+.bulb{
+    background: radial-gradient(circle at 35% 30%, #ffffff38, #ffffff12 45%, #ffffff1f);
+    box-shadow: inset 0 0 10px #ffffff30;
+    transition: background-color var(--speed), box-shadow var(--speed);
+}
+
+/* Haste e anel do filamento */
+.bulb::before,
+.bulb::after{
+    content: "";
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    transition: background-color var(--speed), border-color var(--speed), box-shadow var(--speed);
+}
+
+.bulb::before{
+    top: 0.2rem;
+    width: 0.2rem;
+    height: 1.2rem;
+    background-color: #ffffff40;
+}
+
+.bulb::after{
+    top: 1.4rem;
+    width: 1.2rem;
+    height: 1.2rem;
+    border: 0.15rem solid #ffffff40;
+    border-radius: 50%;
+}
+
+.hint{
+    position: absolute;
+    top: calc(100% + 2rem);
+    left: 50%;
+    padding: 0.5rem 1rem;
+    color: #d6d0c8;
+    cursor: pointer;
+    transform: translateX(-50%);
+    user-select: none;
+}
+
+/* Lâmpada acesa */
+.switch:checked ~ .bulb{
+    background-color: var(--glow);
+    box-shadow:
+        inset 0 0 12px #fff6dc,
+        0 0 10px #ffe3a6cc,
+        0 5px 50px #ffd98acc,
+        0 8px 120px #ffc56b99;
+    animation: turn-on 0.45s;
+}
+
+.switch:checked ~ .bulb::before{
+    background-color: #c98a2b;
+}
+
+.switch:checked ~ .bulb::after{
+    border-color: #fffdf5;
+    box-shadow: 0 0 10px #ffffff, inset 0 0 8px #ffffff;
+}
+
+body:has(.switch:checked)::before{
+    opacity: 1;
+}
+
+.switch:checked ~ .hint{
+    color: #fff3d9;
+}
+
+/* Uma falhada rápida ao acender */
+@keyframes turn-on{
+    0%{ opacity: 0.4; }
+    35%{ opacity: 1; }
+    55%{ opacity: 0.6; }
+    100%{ opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce){
+    *,
+    *::before,
+    *::after{
+        animation: none !important;
+        transition: none !important;
+    }
 }

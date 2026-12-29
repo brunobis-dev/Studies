@@ -3,45 +3,86 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Portfólio de Bruno Ishikawa, desenvolvedor frontend.">
+    <title>Bruno Ishikawa | Desenvolvedor Frontend</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
+    <link rel="stylesheet" href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css">
     <link rel="stylesheet" href="css/style.css">
-    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
-    <title>Portfólio</title>
 </head>
 <body>
     <header class="header">
-        <a href="#" class="logo">Bruno.</a>
+        <a href="#inicio" class="logo">Bruno.</a>
 
-        <div class="bx bx-menu" id="menu-icon"></div>
-        
-        <nav class="navbar">
-            <a href="#início" class="active">Início</a>
+        <button type="button" class="menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="navbar">
+            <i class="bx bx-menu" aria-hidden="true"></i>
+        </button>
+
+        <nav class="navbar" id="navbar" aria-label="Menu principal">
+            <a href="#inicio" class="active">Início</a>
             <a href="#sobre">Sobre</a>
-            <a href="#educação">Educação</a>
+            <a href="#educacao">Educação</a>
             <a href="#habilidades">Habilidades</a>
             <a href="#contato">Contato</a>
         </nav>
     </header>
 
-    <section class="home" id="home">
-        <div class="home-content">
-            <h1>Olá, Eu sou <span>Bruno Ishikawa</span></h1>
-            <div class="text-animate">
-                <h3>Desenvolvedor Frontend</h3>
-            </div>
-            <p>Lorem ipsum, dolor sit amet consectetur adipisicing elit. Officiis error hic voluptas iure sequi mollitia. Omnis, enim, quisquam placeat vel nulla facere sequi soluta labore officiis doloremque iusto officia quidem.</p>
+    <main>
+        <section class="home" id="inicio">
+            <h1>Olá, eu sou <span>Bruno Ishikawa</span></h1>
+            <p class="text-animate">Desenvolvedor Frontend</p>
+            <p class="home-text">Crio páginas para a web com HTML, CSS e JavaScript.</p>
 
             <div class="btn-box">
-                <a href="#" class="btn">Contrate Me</a>
-                <a href="#" class="btn">Vamos Conversar</a>
+                <a href="#contato" class="btn">Contrate-me</a>
+                <a href="#sobre" class="btn btn-outline">Saiba mais</a>
             </div>
-        </div>
 
-        <div class="home-icons">
-            <a href="#"><i class='bx bxl-linkedin'></i></a>
-            <a href="#"><i class='bx bxl-github' ></i></a>
-            <a href="#"><i class='bx bxl-instagram' ></i></a>
-        </div>
-    </section>
+            <!-- TODO: trocar cada # pelo endereço do seu perfil -->
+            <div class="home-icons">
+                <a href="#" aria-label="LinkedIn"><i class="bx bxl-linkedin" aria-hidden="true"></i></a>
+                <a href="#" aria-label="GitHub"><i class="bx bxl-github" aria-hidden="true"></i></a>
+                <a href="#" aria-label="Instagram"><i class="bx bxl-instagram" aria-hidden="true"></i></a>
+            </div>
+        </section>
+
+        <section id="sobre">
+            <h2>Sobre</h2>
+            <!-- TODO: escrever sua apresentação -->
+            <p>[Escreva aqui quem você é, como começou a programar e que tipo de trabalho procura.]</p>
+        </section>
+
+        <section id="educacao">
+            <h2>Educação</h2>
+            <!-- TODO: preencher e repetir o <li> para cada curso, do mais recente ao mais antigo -->
+            <ol class="timeline">
+                <li>
+                    <h3>[Nome do curso]</h3>
+                    <p>[Instituição, ano de início e fim]</p>
+                </li>
+            </ol>
+        </section>
+
+        <section id="habilidades">
+            <h2>Habilidades</h2>
+            <!-- TODO: acrescentar outras tecnologias que você usa -->
+            <ul class="skills">
+                <li><i class="bx bxl-html5" aria-hidden="true"></i>HTML</li>
+                <li><i class="bx bxl-css3" aria-hidden="true"></i>CSS</li>
+                <li><i class="bx bxl-javascript" aria-hidden="true"></i>JavaScript</li>
+            </ul>
+        </section>
+
+        <section id="contato">
+            <h2>Contato</h2>
+            <p>Tem um projeto ou uma vaga? Me mande um e-mail.</p>
+            <!-- TODO: trocar pelo seu e-mail -->
+            <div class="btn-box">
+                <a href="mailto:seu-email@exemplo.com" class="btn">Enviar e-mail</a>
+            </div>
+        </section>
+    </main>
 
     <script src="js/script.js"></script>
 </body>

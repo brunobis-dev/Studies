@@ -1,16 +1,27 @@
-let hours = document.getElementById("hours")
-let minutes = document.getElementById("hours")
-let seconds = document.getElementById("hours")
-let currentTime = new Date()
+const time = document.getElementById('time');
+const hours = document.getElementById('hours');
+const minutes = document.getElementById('minutes');
+const seconds = document.getElementById('seconds');
+const date = document.getElementById('date');
 
-setInterval(() => {
-    let currentTime = new Date()
+const dateFormat = new Intl.DateTimeFormat('pt-BR', { dateStyle: 'full' });
 
-    hours.innerHTML = (currentTime.getHours() < 10 ? "0" : "") + currentTime.getHours()
-    minutes.innerHTML = (currentTime.getMinutes() < 10 ? "0" : "") + currentTime.getMinutes()
-    seconds.innerHTML = (currentTime.getSeconds() < 10 ? "0" : "") + currentTime.getSeconds()
-},1000)
+// 7 vira "07"
+function twoDigits(number) {
+    return String(number).padStart(2, '0');
+}
 
-hours.innerHTML = currentTime.getHours()
-minutes.innerHTML = currentTime.getMinutes()
-seconds.innerHTML = currentTime.getSeconds()
+function updateClock() {
+    const now = new Date();
+
+    hours.textContent = twoDigits(now.getHours());
+    minutes.textContent = twoDigits(now.getMinutes());
+    seconds.textContent = twoDigits(now.getSeconds());
+    time.dateTime = `${hours.textContent}:${minutes.textContent}:${seconds.textContent}`;
+    date.textContent = dateFormat.format(now);
+
+    // Espera só o que falta para o próximo segundo, assim o relógio não atrasa nem pula números
+    setTimeout(updateClock, 1000 - now.getMilliseconds());
+}
+
+updateClock();

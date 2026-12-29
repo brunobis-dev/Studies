@@ -1,104 +1,154 @@
-html{
-    box-sizing: border-box;
-    height: 100%;
+:root{
+    --text: #232323;
+    --accent: #d72880;
+    --accent-dark: #b01c66;
+    --highlight: #ffef78;
+    --surface: rgba(255, 255, 255, 0.75);
+    --radius: 16px;
+    --gap: 14px;
+    --shadow: 0 4px 30px rgba(35, 35, 35, 0.1);
 }
 
 *,
 *::before,
 *::after{
-    box-sizing: inherit;
+    box-sizing: border-box;
     margin: 0;
     padding: 0;
 }
 
 body{
     align-items: center;
-    background: linear-gradient(320deg, #eb92be, #ffef78, #63c9b4);
+    background: linear-gradient(320deg, #eb92be, #ffef78, #63c9b4) fixed;
+    color: var(--text);
     display: flex;
     font-family: 'Dosis', sans-serif;
-    font-display: swap;
-    height: inherit;
     justify-content: center;
+    min-height: 100vh;
+    min-height: 100dvh;
+    padding: 16px;
 }
 
 .wrapper{
-    backdrop-filter: blur(5.5px);
-    -webkit-backdrop-filter: blur(5.5px);
-    border-radius: 16px;
-    box-shadow: 0 4px 30px rgba(35, 35, 35, 0.1);
-    color: #232323;
-    backdrop-filter: blur(4px);
     -webkit-backdrop-filter: blur(4px);
+    backdrop-filter: blur(4px);
     background: rgba(255, 255, 255, 0.30);
     border: 1px solid rgba(255, 255, 255, 0.34);
-    flex-basis: 400px;
-    height: 540px;
-    padding: 20px 35px;
+    border-radius: 24px;
+    box-shadow: var(--shadow);
+    max-width: 400px;
+    padding: clamp(16px, 6vw, 30px);
+    width: 100%;
 }
 
 .screen{
-    backdrop-filter: blur(5.5px);
-    -webkit-backdrop-filter: blur(5.5px);
-    background: rgba(255, 255, 255, 0.75);
-    border: 1px solid rgba(255, 255, 255, 0.01);
-    border-radius: 16px;
-    box-shadow: 0 4px 30px rgba(35, 35, 35, 0.1);
-    color: #232323;
-    font-size: 35px;
-    overflow: auto;
-    padding: 20px;
+    background: var(--surface);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    container-type: inline-size;
+    margin-bottom: 20px;
+    padding: 14px 20px;
     text-align: right;
-    width: 326px;
 }
 
-.calc-button-row{
-    display: flex;
-    justify-content: space-between;
-    margin: 5% 0;
+.expression{
+    font-size: 18px;
+    line-height: 24px;
+    min-height: 24px;
+    overflow-wrap: anywhere;
+}
+
+.result{
+    display: block;
+    /* 100cqw é a largura da tela da calculadora; cada caractere ocupa cerca de 0.6em */
+    font-size: min(44px, calc(100cqw / (var(--length, 1) * 0.6)));
+    font-variant-numeric: tabular-nums;
+    font-weight: 500;
+    line-height: 56px;
+    white-space: nowrap;
+}
+
+.calc-buttons{
+    display: grid;
+    gap: var(--gap);
+    grid-template-columns: repeat(4, 1fr);
 }
 
 .calc-button{
-    backdrop-filter: blur(5.5px);
-    -webkit-backdrop-filter: blur(5.5px);
-    background: rgba(255, 255, 255, 0.75);
-    border: 1px solid rgba(255, 255, 255, 0.01);
-    border-radius: 16px;
-    box-shadow: 0 4px 30px rgba(35, 35, 35, 0.1);
-    color: #232323;
-    flex-basis: 20%;
-    font-family: inherit;
-    font-size: 24px;
-    height: 65px;
-}
-
-.calc-button:last-child{
-    backdrop-filter: blur(5.5px);
-    -webkit-backdrop-filter: blur(5.5px);
-    background: rgba(255, 255, 255, 0.75);
-    border: 1px solid rgba(255, 255, 255, 0.01);
-    border-radius: 16px;
-    box-shadow: 0 4px 30px rgba(35, 35, 35, 0.1);
-    color: #fff;
-    background: #d72880;
-}
-
-.calc-button:last-child:hover{
-    background-color: inherit;
+    background: var(--surface);
+    border: none;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
     color: inherit;
+    cursor: pointer;
+    font: inherit;
+    font-size: 26px;
+    font-weight: 500;
+    height: 62px;
+    touch-action: manipulation;
+    transition: background-color 0.15s, transform 0.1s;
 }
 
-.calc-button:hover{
-    background-color: inherit;
+.calc-button.double{
+    grid-column: span 2;
 }
 
-.calc-button:active{
-    background-color: #ffef78;
+.calc-button.operator{
+    background: var(--accent);
+    color: #fff;
 }
 
-.double{
-    flex-basis: 47%;
+/* Em telas de toque o hover ficaria preso depois do clique */
+@media (hover: hover){
+    .calc-button:hover{
+        background: #fff;
+    }
+
+    .calc-button.operator:hover{
+        background: var(--accent-dark);
+    }
 }
 
-.triple{
-    flex-basis: 73%;
+.calc-button:active,
+.calc-button.pressed,
+.calc-button.operator:active,
+.calc-button.operator.pressed{
+    background: var(--highlight);
+    color: var(--text);
+    transform: scale(0.96);
+}
+
+.calc-button:focus-visible{
+    outline: 3px solid var(--text);
+    outline-offset: 2px;
+}
+
+/* Celular deitado */
+@media (max-height: 540px){
+    :root{
+        --gap: 8px;
+    }
+
+    .wrapper{
+        padding: 12px 20px;
+    }
+
+    .screen{
+        margin-bottom: 10px;
+        padding: 4px 16px;
+    }
+
+    .result{
+        line-height: 44px;
+    }
+
+    .calc-button{
+        height: 38px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce){
+    .calc-button{
+        transition: none;
+    }
 }

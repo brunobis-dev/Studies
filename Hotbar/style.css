@@ -1,39 +1,111 @@
-@import url('https://fonts.googleapis.com/css2?family=Open+Sans&display=swap');
+:root{
+    --bar: rgb(37, 37, 39);
+    --accent: rgb(15, 108, 189);
+    --accent-dark: rgb(11, 84, 148);
+    --text: white;
+}
 
-  *{
-    margin: 0 auto;
+*{
+    margin: 0;
     padding: 0;
-    box-sizing: border-box; 
+    box-sizing: border-box;
+}
+
+body{
     font-family: 'Open Sans', sans-serif;
 }
 
-#menu-h{
-    background-color: rgb(37, 37, 39);
+/* Fica presa no topo quando a página rola */
+.hotbar{
+    background-color: var(--bar);
+    position: sticky;
+    top: 0;
+    z-index: 10;
 }
 
-#menu-h ul{
+.menu{
+    align-items: center;
+    display: flex;
+    margin: 0 auto;
     max-width: 800px;
+}
+
+.menu-links{
+    display: flex;
+    flex: 1;
     list-style: none;
-    padding: 0; 
 }
 
-#menu-h ul li{
-    display: inline;
+/* Empurra o "Entrar" para a direita */
+.menu-login{
+    margin-left: auto;
 }
 
-#menu-h ul li a{
-    color: white;
+.menu a,
+.menu-toggle{
+    color: var(--text);
+    display: block;
     padding: 20px;
-    display: inline-block;
     text-decoration: none;
-    transition: background .3s;
+    transition: background-color .3s;
 }
 
-#menu-h ul li a:hover{
-    background-color: rgb(24, 139, 233);
+.menu-brand{
+    font-weight: 600;
 }
 
-#menu-h ul li:last-child a{
-    float: right;
-    background-color: rgb(24, 139, 233);
+.menu-toggle{
+    background: none;
+    border: none;
+    cursor: pointer;
+    display: none;
+    font: inherit;
+    margin-left: auto;
+}
+
+.menu a:hover,
+.menu-toggle:hover,
+.menu-login a{
+    background-color: var(--accent);
+}
+
+.menu-login a:hover{
+    background-color: var(--accent-dark);
+}
+
+.menu a:focus-visible,
+.menu-toggle:focus-visible{
+    outline: 3px solid var(--text);
+    outline-offset: -5px;
+}
+
+@media (max-width: 640px){
+    .menu{
+        flex-wrap: wrap;
+    }
+
+    .menu-toggle{
+        display: block;
+    }
+
+    .menu-links{
+        display: none;
+        flex-basis: 100%;
+        flex-direction: column;
+    }
+
+    .menu-toggle[aria-expanded="true"] + .menu-links{
+        display: flex;
+    }
+
+    .menu-login{
+        margin-left: 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce){
+    .menu a,
+    .menu-toggle{
+        transition: none;
+    }
 }

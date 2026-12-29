@@ -1,22 +1,29 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-br">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Relógio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500&display=swap">
     <link rel="stylesheet" href="style.css">
-    <title>Clock</title>
 </head>
 <body>
-    <div class="hero">
+    <main class="hero">
         <div class="container">
             <div class="clock">
-                <span id="hours">00</span>
-                <span>:</span>
-                <span id="minutes">00</span>
-                <span>:</span>
-                <span id="seconds">00</span>
+                <time class="time" id="time">
+                    <span class="unit" id="hours" data-label="Horas">00</span>
+                    <span class="separator">:</span>
+                    <span class="unit" id="minutes" data-label="Minutos">00</span>
+                    <span class="separator">:</span>
+                    <span class="unit" id="seconds" data-label="Segundos">00</span>
+                </time>
+                <p class="date" id="date"></p>
             </div>
         </div>
-    </div>
+    </main>
+    <script src="script.js"></script>
 </body>
 </html>

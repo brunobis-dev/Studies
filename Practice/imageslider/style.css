@@ -1,38 +1,62 @@
+*{
+    box-sizing: border-box;
+}
+
 body{
-    height: 100vh;
+    min-height: 100vh;
+    min-height: 100dvh;
     margin: 0;
+    padding: 16px;
     display: grid;
     place-items: center;
     background-color: wheat;
+    color: #3b2a14;
+    font-family: Georgia, serif;
+}
+
+/* O segundo valor limita a largura para a foto caber também com o celular deitado */
+.slider{
+    width: min(100%, 500px, (100vh - 100px) * 5 / 3);
 }
 
 .slider-container{
     position: relative;
-    width: 500px;
-    height: 300px;
+    aspect-ratio: 5 / 3;
     overflow: hidden;
     border-radius: 10px;
     box-shadow: 0 4px 8px #0000004d;
+    background: #3b2a14;
+    touch-action: pan-y;
 }
 
 .image-container{
     display: flex;
+    height: 100%;
     transition: transform 0.4s ease-in-out;
 }
 
-img{
-    width: 500px;
-    height: auto;
+.image-container img{
+    flex: 0 0 100%;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    color: white;
 }
 
 .btn{
     position: absolute;
     top: 50%;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background: #0000008c;
     color: white;
-    font-size: 1.6rem;
+    font-size: 1.2rem;
     transform: translateY(-50%);
-    opacity: 0.5;
     cursor: pointer;
+    transition: background-color 0.2s;
 }
 
 .btn.prev{
@@ -44,5 +68,73 @@ img{
 }
 
 .btn:hover{
-    opacity: 1;
+    background: #000000d9;
+}
+
+.controls{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 12px;
+}
+
+.dots{
+    display: flex;
+}
+
+/* A área clicável é maior que a bolinha desenhada */
+.dot{
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    border: none;
+    background: none;
+    cursor: pointer;
+}
+
+.dot::before{
+    content: "";
+    display: block;
+    width: 12px;
+    height: 12px;
+    margin: auto;
+    border: 2px solid currentColor;
+    border-radius: 50%;
+    color: #3b2a14;
+}
+
+.dot[aria-current="true"]::before{
+    background: currentColor;
+}
+
+.play{
+    padding: 6px 12px;
+    border: 2px solid currentColor;
+    border-radius: 6px;
+    background: none;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+}
+
+.play:hover{
+    background: #3b2a14;
+    color: wheat;
+}
+
+.dot:focus-visible,
+.play:focus-visible{
+    outline: 3px solid #3b2a14;
+    outline-offset: 2px;
+}
+
+.btn:focus-visible{
+    outline: 3px solid white;
+    outline-offset: -5px;
+}
+
+@media (prefers-reduced-motion: reduce){
+    .image-container{
+        transition: none;
+    }
 }
